@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Prep — Due 1 Dec 2026</title>
+  <style>
+    :root {
+      --blush: #f8e8e8;
+      --rose: #e8b4b8;
+      --sage: #a8c5a0;
+      --sage-dark: #6b9e61;
+      --cream: #fdf6f0;
+      --sand: #f0e6d3;
+      --slate: #4a5568;
+      --charcoal: #2d3748;
+      --white: #ffffff;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #f9d6d8 0%, #fce4d6 50%, #d4e8d4 100%);
+      padding: 40px 24px 32px;
+      text-align: center;
+      border-bottom: 1px solid var(--rose);
+    }
+
+    header h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--charcoal);
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p.subtitle {
+      color: var(--slate);
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    /* ── Countdown strip ── */
+    #countdown-strip {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 20px 24px;
+      background: var(--white);
+      border-bottom: 1px solid #eee;
+    }
+
+    .count-box {
+      text-align: center;
+      min-width: 72px;
+    }
+
+    .count-box .num {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #c47c80;
+      line-height: 1;
+    }
+
+    .count-box .lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+
+    .count-sep {
+      font-size: 2rem;
+      color: var(--rose);
+      align-self: center;
+      margin-top: -6px;
+    }
+
+    /* ── Progress bar ── */
+    #progress-section {
+      padding: 16px 24px;
+      background: var(--white);
+      border-bottom: 1px solid #eee;
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #progress-section p {
+      font-size: 0.9rem;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+
+    #progress-bar-wrap {
+      background: #eee;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    #progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #e8a0a4, #a8c5a0);
+      border-radius: 999px;
+      transition: width 0.8s ease;
+    }
+
+    /* ── Nav tabs ── */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 16px 24px;
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    nav button {
+      padding: 8px 18px;
+      border: 2px solid var(--rose);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    nav button.active, nav button:hover {
+      background: var(--rose);
+      color: var(--charcoal);
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    section.tab-section {
+      display: none;
+    }
+
+    section.tab-section.active {
+      display: block;
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border-left: 4px solid transparent;
+    }
+
+    .card.blush  { border-left-color: #e8a0a4; }
+    .card.sage   { border-left-color: var(--sage); }
+    .card.amber  { border-left-color: #f0c080; }
+    .card.sky    { border-left-color: #88c0d4; }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      color: var(--slate);
+      margin: 14px 0 8px;
+    }
+
+    .card p, .card li {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--slate);
+    }
+
+    .card ul, .card ol {
+      padding-left: 20px;
+    }
+
+    /* ── Milestones timeline ── */
+    .milestone-list {
+      list-style: none;
+      padding: 0;
+      position: relative;
+    }
+
+    .milestone-list::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #e8a0a4, #a8c5a0);
+    }
+
+    .milestone-list li {
+      display: flex;
+      gap: 16px;
+      padding: 12px 0 12px 12px;
+      position: relative;
+    }
+
+    .milestone-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 2px;
+      z-index: 1;
+      border: 2px solid var(--white);
+    }
+
+    .milestone-dot.past   { background: #c8c8c8; }
+    .milestone-dot.now    { background: #e8a0a4; box-shadow: 0 0 0 3px rgba(232,160,164,0.3); }
+    .milestone-dot.future { background: var(--sage); }
+
+    .milestone-content .date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #999;
+    }
+
+    .milestone-content .date.now-date { color: #c47c80; }
+
+    .milestone-content .title {
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .milestone-content .desc {
+      font-size: 0.82rem;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    /* ── Shopping checklist ── */
+    .checklist-group {
+      margin-bottom: 20px;
+    }
+
+    .checklist-group h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--slate);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--sage-dark);
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .check-item label {
+      font-size: 0.88rem;
+      color: var(--charcoal);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .check-item.checked label {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .badge.urgent { background: #fde8e8; color: #c0392b; }
+    .badge.soon   { background: #fef3cd; color: #856404; }
+    .badge.later  { background: #e8f4e8; color: #276227; }
+
+    /* ── Health accordion ── */
+    .accordion {
+      border: 1px solid #eee;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .accordion-header {
+      padding: 14px 18px;
+      background: var(--sand);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      user-select: none;
+    }
+
+    .accordion-header:hover { background: #e8dcc8; }
+
+    .accordion-header .chevron {
+      transition: transform 0.3s;
+      font-size: 0.8rem;
+    }
+
+    .accordion.open .accordion-header .chevron { transform: rotate(180deg); }
+
+    .accordion-body {
+      display: none;
+      padding: 16px 18px;
+      background: var(--white);
+    }
+
+    .accordion.open .accordion-body { display: block; }
+
+    .accordion-body ul {
+      padding-left: 18px;
+    }
+
+    .accordion-body li {
+      font-size: 0.87rem;
+      color: var(--slate);
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    /* ── Progress summary ── */
+    #shopping-progress {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin-bottom: 16px;
+    }
+
+    #shopping-progress span {
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    /* ── Week indicator pill ── */
+    .week-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #e8a0a4, #c47c80);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-left: 10px;
+      vertical-align: middle;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .count-box .num { font-size: 1.8rem; }
+      nav button { font-size: 0.78rem; padding: 7px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Our Baby</h1>
+  <p class="subtitle">Due 1 December 2026 &mdash; you&rsquo;ve got this</p>
+</header>
+
+<!-- Countdown -->
+<div id="countdown-strip">
+  <div class="count-box"><div class="num" id="cd-days">—</div><div class="lbl">Days</div></div>
+  <div class="count-sep">:</div>
+  <div class="count-box"><div class="num" id="cd-hours">—</div><div class="lbl">Hours</div></div>
+  <div class="count-sep">:</div>
+  <div class="count-box"><div class="num" id="cd-mins">—</div><div class="lbl">Minutes</div></div>
+  <div class="count-sep">:</div>
+  <div class="count-box"><div class="num" id="cd-secs">—</div><div class="lbl">Seconds</div></div>
+</div>
+
+<!-- Progress -->
+<div id="progress-section">
+  <p id="week-text">Loading…</p>
+  <div id="progress-bar-wrap"><div id="progress-bar" style="width:0%"></div></div>
+</div>
+
+<!-- Nav -->
+<nav id="tab-nav">
+  <button class="active" data-tab="milestones">Milestones</button>
+  <button data-tab="shopping">Shopping</button>
+  <button data-tab="health">Health</button>
+  <button data-tab="appointments">Appointments</button>
+</nav>
+
+<main>
+
+  <!-- ===== MILESTONES ===== -->
+  <section id="milestones" class="tab-section active">
+    <div class="card blush">
+      <h2>Key Pregnancy Milestones</h2>
+      <ul class="milestone-list" id="milestone-list">
+        <!-- Populated by JS -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SHOPPING ===== -->
+  <section id="shopping" class="tab-section">
+    <div class="card sage">
+      <h2>Shopping Checklist</h2>
+      <p id="shopping-progress">Loading…</p>
+      <!-- Sleeping -->
+      <div class="checklist-group">
+        <h3>Sleeping</h3>
+        <div class="check-item" id="ci-cot"><input type="checkbox" id="cot"><label for="cot">Cot or crib with firm, flat mattress<span class="badge urgent">Urgent</span></label></div>
+        <div class="check-item" id="ci-moses"><input type="checkbox" id="moses"><label for="moses">Moses basket or bedside sleeper (first weeks)</label></div>
+        <div class="check-item" id="ci-sheets"><input type="checkbox" id="sheets"><label for="sheets">Fitted cot sheets × 4</label></div>
+        <div class="check-item" id="ci-sack"><input type="checkbox" id="sack"><label for="sack">Baby sleeping bags (0.5 tog + 2.5 tog)<span class="badge soon">Soon</span></label></div>
+        <div class="check-item" id="ci-monitor"><input type="checkbox" id="monitor"><label for="monitor">Baby monitor (audio or video)</label></div>
+        <div class="check-item" id="ci-blackout"><input type="checkbox" id="blackout"><label for="blackout">Blackout blinds for nursery</label></div>
+      </div>
+      <!-- Feeding -->
+      <div class="checklist-group">
+        <h3>Feeding</h3>
+        <div class="check-item" id="ci-bfeeding"><input type="checkbox" id="bfeeding"><label for="bfeeding">Nursing bras × 3 (buy near due date for correct size)</label></div>
+        <div class="check-item" id="ci-bpads"><input type="checkbox" id="bpads"><label for="bpads">Breast pads (washable + disposable)</label></div>
+        <div class="check-item" id="ci-nipplecream"><input type="checkbox" id="nipplecream"><label for="nipplecream">Nipple cream (lanolin-based)</label></div>
+        <div class="check-item" id="ci-bottles"><input type="checkbox" id="bottles"><label for="bottles">Bottles × 4–6 (even if breastfeeding)</label></div>
+        <div class="check-item" id="ci-steriliser"><input type="checkbox" id="steriliser"><label for="steriliser">Steriliser (microwave or electric)<span class="badge soon">Soon</span></label></div>
+        <div class="check-item" id="ci-breastpump"><input type="checkbox" id="breastpump"><label for="breastpump">Breast pump (manual or electric)</label></div>
+        <div class="check-item" id="ci-formula"><input type="checkbox" id="formula"><label for="formula">Starter formula (one small tin, just in case)</label></div>
+        <div class="check-item" id="ci-bibs"><input type="checkbox" id="bibs"><label for="bibs">Muslins / bibs × 10+</label></div>
+      </div>
+      <!-- Nappies & Changing -->
+      <div class="checklist-group">
+        <h3>Nappies &amp; Changing</h3>
+        <div class="check-item" id="ci-nappies"><input type="checkbox" id="nappies"><label for="nappies">Nappies — newborn size (1–2 packs only at first)<span class="badge urgent">Urgent</span></label></div>
+        <div class="check-item" id="ci-wipes"><input type="checkbox" id="wipes"><label for="wipes">Fragrance-free baby wipes × several packs</label></div>
+        <div class="check-item" id="ci-changetable"><input type="checkbox" id="changetable"><label for="changetable">Changing mat (waterproof, wipeable)</label></div>
+        <div class="check-item" id="ci-sacks"><input type="checkbox" id="sacks"><label for="sacks">Nappy sacks / scented bags</label></div>
+        <div class="check-item" id="ci-nappycream"><input type="checkbox" id="nappycream"><label for="nappycream">Nappy rash cream (zinc oxide)</label></div>
+        <div class="check-item" id="ci-nappybin"><input type="checkbox" id="nappybin"><label for="nappybin">Nappy bin (optional but handy)</label></div>
+      </div>
+      <!-- Clothing -->
+      <div class="checklist-group">
+        <h3>Clothing (buy near due date)</h3>
+        <div class="check-item" id="ci-sleepsuits"><input type="checkbox" id="sleepsuits"><label for="sleepsuits">Sleepsuits / babygrows × 6 (newborn &amp; 0–3m)<span class="badge later">Later</span></label></div>
+        <div class="check-item" id="ci-vests"><input type="checkbox" id="vests"><label for="vests">Short &amp; long-sleeved vests × 6</label></div>
+        <div class="check-item" id="ci-hats"><input type="checkbox" id="hats"><label for="hats">Scratch mitts &amp; soft hats</label></div>
+        <div class="check-item" id="ci-cardis"><input type="checkbox" id="cardis"><label for="cardis">Warm cardigans / pram suit (born in December!)<span class="badge urgent">Urgent</span></label></div>
+        <div class="check-item" id="ci-socks"><input type="checkbox" id="socks"><label for="socks">Socks × 8 pairs</label></div>
+      </div>
+      <!-- Bath & Care -->
+      <div class="checklist-group">
+        <h3>Bath &amp; Care</h3>
+        <div class="check-item" id="ci-bath"><input type="checkbox" id="bath"><label for="bath">Baby bath tub (or bath seat insert)</label></div>
+        <div class="check-item" id="ci-towels"><input type="checkbox" id="towels"><label for="towels">Hooded baby towels × 2</label></div>
+        <div class="check-item" id="ci-bodywash"><input type="checkbox" id="bodywash"><label for="bodywash">Gentle baby wash &amp; shampoo (fragrance-free)</label></div>
+        <div class="check-item" id="ci-thermometer"><input type="checkbox" id="thermometer"><label for="thermometer">Digital thermometer<span class="badge urgent">Urgent</span></label></div>
+        <div class="check-item" id="ci-nailscissors"><input type="checkbox" id="nailscissors"><label for="nailscissors">Baby nail scissors / file</label></div>
+        <div class="check-item" id="ci-nasalaspirator"><input type="checkbox" id="nasalaspirator"><label for="nasalaspirator">Nasal aspirator (snot sucker)</label></div>
+      </div>
+      <!-- Transport -->
+      <div class="checklist-group">
+        <h3>Transport</h3>
+        <div class="check-item" id="ci-carseat"><input type="checkbox" id="carseat"><label for="carseat">Infant car seat (Group 0+ or i-Size)<span class="badge urgent">Urgent</span></label></div>
+        <div class="check-item" id="ci-pram"><input type="checkbox" id="pram"><label for="pram">Pram / pushchair / travel system<span class="badge soon">Soon</span></label></div>
+        <div class="check-item" id="ci-carrier"><input type="checkbox" id="carrier"><label for="carrier">Baby carrier / sling</label></div>
+        <div class="check-item" id="ci-nappybag"><input type="checkbox" id="nappybag"><label for="nappybag">Changing bag (well-stocked)</label></div>
+      </div>
+      <!-- For the Hospital -->
+      <div class="checklist-group">
+        <h3>Hospital Bag</h3>
+        <div class="check-item" id="ci-hbplan"><input type="checkbox" id="hbplan"><label for="hbplan">Birth plan printed (pack by week 36)<span class="badge urgent">Urgent</span></label></div>
+        <div class="check-item" id="ci-hbclothes"><input type="checkbox" id="hbclothes"><label for="hbclothes">Comfortable loose clothes for labour</label></div>
+        <div class="check-item" id="ci-hbunderwear"><input type="checkbox" id="hbunderwear"><label for="hbunderwear">Maternity / disposable underwear × 7</label></div>
+        <div class="check-item" id="ci-hbpads"><input type="checkbox" id="hbpads"><label for="hbpads">Maternity pads × 2 packs</label></div>
+        <div class="check-item" id="ci-hbsnacks"><input type="checkbox" id="hbsnacks"><label for="hbsnacks">Snacks &amp; drinks for labour</label></div>
+        <div class="check-item" id="ci-hbbaby"><input type="checkbox" id="hbbaby"><label for="hbbaby">Baby's first outfit + vest + blanket for hospital</label></div>
+        <div class="check-item" id="ci-hbcharger"><input type="checkbox" id="hbcharger"><label for="hbcharger">Phone charger &amp; camera</label></div>
+        <div class="check-item" id="ci-hbdocs"><input type="checkbox" id="hbdocs"><label for="hbdocs">Maternity notes / ID / insurance info</label></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HEALTH ===== -->
+  <section id="health" class="tab-section">
+
+    <div class="card blush">
+      <h2>You are currently: <span id="trimester-label" class="week-pill">—</span></h2>
+      <p id="trimester-desc" style="margin-top:8px;font-size:0.9rem;color:var(--slate);line-height:1.7;"></p>
+    </div>
+
+    <div class="card sage">
+      <h2>Nutrition Essentials</h2>
+      <div class="accordion open">
+        <div class="accordion-header">Supplements &amp; vitamins <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li><strong>Folic acid 400mcg/day</strong> — critical until 12 weeks; 5mg if history of neural tube defects</li>
+            <li><strong>Vitamin D 10mcg/day</strong> — throughout pregnancy and breastfeeding</li>
+            <li><strong>Iron</strong> — if anaemia is confirmed; eat iron-rich foods (red meat, lentils, spinach)</li>
+            <li><strong>Omega-3 (DHA)</strong> — supports brain development; oily fish 2× / week or algae supplement</li>
+            <li>Avoid high-dose Vitamin A supplements</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-header">Foods to avoid <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li>Raw / undercooked meat, poultry, fish, or eggs</li>
+            <li>High-mercury fish: shark, swordfish, marlin, tilefish (limit tuna to 2 portions/week)</li>
+            <li>Unpasteurised dairy (soft cheeses, brie, camembert, blue cheese)</li>
+            <li>Pâté (any type — risk of listeria)</li>
+            <li>Raw sprouts, unwashed salads / fruit</li>
+            <li>Alcohol — no safe level established</li>
+            <li>Caffeine — keep under 200mg/day (≈ 1 mug of coffee)</li>
+            <li>Liquorice root (large amounts raise cortisol)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-header">Eat plenty of <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li>Leafy greens — folate, iron, calcium</li>
+            <li>Lentils &amp; legumes — protein, fibre, folate</li>
+            <li>Sweet potato — beta-carotene (safe form of Vitamin A)</li>
+            <li>Eggs (well-cooked) — protein, choline, selenium</li>
+            <li>Dairy / fortified alternatives — calcium, protein</li>
+            <li>Oily fish (salmon, sardines) — DHA, protein</li>
+            <li>Whole grains — fibre (helps with constipation)</li>
+            <li>Nuts &amp; seeds — healthy fats, magnesium</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <h2>Exercise &amp; Lifestyle</h2>
+      <div class="accordion open">
+        <div class="accordion-header">Exercise guidance <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li>Aim for 150 min/week moderate activity (walking, swimming, pregnancy yoga, cycling on a static bike)</li>
+            <li>Pelvic floor exercises (Kegels) — start now, do them daily, prevents incontinence</li>
+            <li>Avoid contact sports, high-impact activity after 12 weeks, or lying flat on your back after 28 weeks</li>
+            <li>Stop and rest if you feel dizzy, short of breath, or have any pain / bleeding</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-header">Sleep &amp; rest <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li>Sleep on your side (left preferred) from 28 weeks — reduces stillbirth risk</li>
+            <li>Use a pregnancy pillow for back support</li>
+            <li>Prop your feet up to reduce oedema</li>
+            <li>Rest whenever possible — fatigue in first and third trimester is normal</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-header">Mental wellbeing <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li>Anxiety about birth is normal — discuss fears openly with your midwife</li>
+            <li>Consider a hypnobirthing or antenatal class (book by week 28)</li>
+            <li>Talk about your mental health: perinatal depression affects 1 in 5 people</li>
+            <li>Let your GP or midwife know if you're feeling persistently low, anxious, or overwhelmed</li>
+            <li>Build your support network now — who will help in the first weeks?</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card sky">
+      <h2>Warning Signs — Call Your Midwife / Go to A&amp;E</h2>
+      <ul style="padding-left:18px;">
+        <li style="color:#c0392b;"><strong>Heavy vaginal bleeding</strong> at any stage</li>
+        <li>Severe abdominal pain or cramping</li>
+        <li>Reduced fetal movement after 24 weeks (less than usual for 2+ hours)</li>
+        <li>Severe headache + visual disturbances (possible pre-eclampsia)</li>
+        <li>Sudden swelling of face, hands, or feet</li>
+        <li>High temperature (38°C+) with no obvious cause</li>
+        <li>Difficulty breathing or chest pain</li>
+        <li>Burning when urinating (UTI — needs treatment promptly in pregnancy)</li>
+        <li>Signs of waters breaking before 37 weeks</li>
+      </ul>
+    </div>
+
+    <div class="card blush">
+      <h2>Preparing for Birth</h2>
+      <div class="accordion">
+        <div class="accordion-header">Birth preferences (birth plan) <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li>Preferred birth setting: home, midwife-led unit, hospital?</li>
+            <li>Pain relief preferences: gas &amp; air, TENS, epidural, water birth?</li>
+            <li>Who do you want present?</li>
+            <li>Delayed cord clamping?</li>
+            <li>Skin-to-skin immediately after birth?</li>
+            <li>Vitamin K injection for baby?</li>
+            <li>Feeding intentions (breast / formula / combination)?</li>
+            <li>Write it down and share with your midwife by week 36</li>
+          </ul>
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-header">Newborn essentials to know <span class="chevron">&#9660;</span></div>
+        <div class="accordion-body">
+          <ul>
+            <li>Safe sleep: firm flat surface, on their back, no loose bedding, no smoking, room temperature 16–20°C</li>
+            <li>Jaundice: common in first 2 weeks — yellow skin/eyes; mention to midwife</li>
+            <li>Umbilical stump: keep dry, will drop off in 1–2 weeks</li>
+            <li>Cluster feeding is normal — doesn't mean insufficient milk</li>
+            <li>Baby's first immunisations at 8 weeks; book in advance</li>
+            <li>Register the birth within 42 days</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== APPOINTMENTS ===== -->
+  <section id="appointments" class="tab-section">
+
+    <div class="card blush">
+      <h2>Appointment Tracker</h2>
+      <p style="font-size:0.85rem;color:var(--slate);margin-bottom:16px;">Typical NHS / standard schedule — your dates may vary.</p>
+
+      <ul class="milestone-list" id="appt-list">
+        <!-- Populated by JS -->
+      </ul>
+    </div>
+
+    <div class="card sage">
+      <h2>Scans Overview</h2>
+      <ul style="padding-left:18px;">
+        <li><strong>Dating scan (8–12 weeks):</strong> confirms due date, checks heartbeat</li>
+        <li><strong>Nuchal translucency (11–14 weeks):</strong> Down's syndrome screening</li>
+        <li><strong>Anomaly scan (18–21 weeks):</strong> checks structure of baby — may reveal sex</li>
+        <li><strong>Growth scans (28–36 weeks):</strong> if any concerns, extra scans may be offered</li>
+        <li><strong>36-week presentation check:</strong> confirms baby is head-down</li>
+      </ul>
+    </div>
+
+    <div class="card amber">
+      <h2>Things to Discuss at Every Appointment</h2>
+      <ul style="padding-left:18px;">
+        <li>Baby's movements (from 24 weeks)</li>
+        <li>Any new symptoms or concerns</li>
+        <li>Blood pressure &amp; urine (routinely checked)</li>
+        <li>Your mental health and wellbeing</li>
+        <li>Maternity leave and benefits planning</li>
+        <li>Birth plan progress</li>
+      </ul>
+    </div>
+
+    <div class="card sky">
+      <h2>Maternity &amp; Parental Leave — Key Dates</h2>
+      <ul style="padding-left:18px;">
+        <li>Inform employer of pregnancy by <strong>15 weeks before due date</strong> (by ~20 Aug 2026)</li>
+        <li>Statutory Maternity Leave can start from <strong>11 weeks before due date</strong> (from ~12 Sep 2026)</li>
+        <li>Maternity Pay (SMP/MA) &mdash; check eligibility with HR or gov.uk</li>
+        <li>Partner / shared parental leave &mdash; plan and apply early</li>
+        <li>Child Benefit — claim as soon as baby is registered</li>
+        <li>Free NHS prescriptions and dental care throughout pregnancy and for 12 months after birth — get your MATB1 from midwife at ~25 weeks</li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<script>
+  // ── Due date ──────────────────────────────────────────────
+  const DUE = new Date('2026-12-01T00:00:00');
+  const LMP = new Date(DUE - 40 * 7 * 24 * 3600 * 1000); // 40 weeks before due
+
+  function weeksPregnant() {
+    const now = new Date();
+    const ms = now - LMP;
+    return Math.floor(ms / (7 * 24 * 3600 * 1000));
+  }
+
+  function daysUntilDue() {
+    return Math.ceil((DUE - new Date()) / (24 * 3600 * 1000));
+  }
+
+  // ── Countdown ─────────────────────────────────────────────
+  function updateCountdown() {
+    const diff = DUE - new Date();
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      document.getElementById('cd-mins').textContent = '0';
+      document.getElementById('cd-secs').textContent = '0';
+      return;
+    }
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // ── Progress bar ──────────────────────────────────────────
+  (function() {
+    const wk = weeksPregnant();
+    const pct = Math.min(100, Math.max(0, (wk / 40) * 100)).toFixed(1);
+    document.getElementById('progress-bar').style.width = pct + '%';
+    const trimLabel = wk <= 12 ? 'First Trimester' : wk <= 27 ? 'Second Trimester' : 'Third Trimester';
+    document.getElementById('week-text').textContent =
+      `Week ${wk} of 40 · ${trimLabel} · ${daysUntilDue()} days to go`;
+  })();
+
+  // ── Trimester health text ─────────────────────────────────
+  (function() {
+    const wk = weeksPregnant();
+    const el = document.getElementById('trimester-label');
+    const desc = document.getElementById('trimester-desc');
+    if (wk <= 12) {
+      el.textContent = `Week ${wk} — 1st Trimester`;
+      desc.textContent = 'Nausea, fatigue, and sore breasts are common right now. Your baby\'s organs are forming. Take folic acid daily, avoid alcohol, and attend your booking appointment and dating scan if you haven\'t already.';
+    } else if (wk <= 27) {
+      el.textContent = `Week ${wk} — 2nd Trimester`;
+      desc.textContent = 'Often the most comfortable trimester — energy returns, nausea fades. You may feel your baby move (quickening) from around week 18–20. Attend your anomaly scan, and begin thinking about antenatal classes and a birth plan.';
+    } else {
+      el.textContent = `Week ${wk} — 3rd Trimester`;
+      desc.textContent = 'Baby is growing fast and space is getting tight! Sleep on your side, watch for reduced movements, and get your hospital bag ready by week 36. Focus on rest, pelvic floor exercises, and finalising your birth plan.';
+    }
+  })();
+
+  // ── Milestones ────────────────────────────────────────────
+  const milestones = [
+    { date: new Date('2026-03-03'), title: 'Last Menstrual Period (LMP)', desc: 'Pregnancy calculated from this date' },
+    { date: new Date('2026-03-17'), title: 'Conception (approx)', desc: 'Around 2 weeks after LMP' },
+    { date: new Date('2026-04-14'), title: 'Week 6 — Heartbeat detectable', desc: 'Baby\'s heart begins beating' },
+    { date: new Date('2026-04-28'), title: 'Week 8 — Book in with midwife', desc: 'Booking appointment — blood tests, family history, care plan' },
+    { date: new Date('2026-05-12'), title: 'Week 10 — NIPT / combined screening', desc: 'Optional non-invasive prenatal testing window' },
+    { date: new Date('2026-05-19'), title: 'Week 11–14 — Dating scan', desc: 'Confirms due date; Down\'s syndrome screening (nuchal)' },
+    { date: new Date('2026-06-09'), title: 'Week 13 — End of 1st Trimester', desc: 'Miscarriage risk drops significantly; safe to share news!' },
+    { date: new Date('2026-06-23'), title: 'Week 15 — Maternal blood test', desc: 'Quad screen / blood tests for chromosomal conditions' },
+    { date: new Date('2026-07-21'), title: 'Week 18–21 — Anomaly scan', desc: 'Detailed structural scan; you may find out the sex' },
+    { date: new Date('2026-08-04'), title: 'Week 20 — Halfway there!', desc: 'You may feel baby move (quickening)' },
+    { date: new Date('2026-08-18'), title: 'Week 22 — Viability milestone', desc: 'Baby could survive with intensive care support from this point' },
+    { date: new Date('2026-09-01'), title: 'Week 24 — Start of 3rd Trimester (glucose test)', desc: 'Gestational diabetes screening; begin monitoring fetal movements' },
+    { date: new Date('2026-09-15'), title: 'Week 26 — Whooping cough vaccine', desc: 'Recommended between weeks 16–32; protects baby after birth' },
+    { date: new Date('2026-09-22'), title: 'Week 27 — End of 2nd Trimester', desc: 'Baby can hear your voice; consider talking and reading to bump' },
+    { date: new Date('2026-10-06'), title: 'Week 29 — Iron check; growth scan if needed', desc: 'Midwife appointment; increased fetal monitoring begins' },
+    { date: new Date('2026-10-20'), title: 'Week 31 — Finalise birth plan', desc: 'Review with midwife; book antenatal / hypnobirthing class if not done' },
+    { date: new Date('2026-11-03'), title: 'Week 33 — Hospital bag ready', desc: 'Have everything packed and at the door' },
+    { date: new Date('2026-11-10'), title: 'Week 34 — Maternity leave can start', desc: 'Latest to take leave if planning to work until close to due date' },
+    { date: new Date('2026-11-17'), title: 'Week 35–36 — Presentation check', desc: 'Midwife checks baby is head-down; GBS swab if requested' },
+    { date: new Date('2026-11-17'), title: 'Week 36 — Submit birth plan', desc: 'Give your written birth preferences to your midwife / hospital' },
+    { date: new Date('2026-11-24'), title: 'Week 37 — Full term!', desc: 'Baby is ready to be born at any time — labour could begin now' },
+    { date: new Date('2026-12-01'), title: 'Week 40 — Due Date', desc: 'Your estimated due date — only 5% of babies arrive on time!' },
+    { date: new Date('2026-12-15'), title: 'Week 42 — Post-dates', desc: 'Induction typically offered; discuss options with your care team' },
+  ];
+
+  (function() {
+    const now = new Date();
+    const list = document.getElementById('milestone-list');
+    milestones.forEach(m => {
+      const isPast = m.date < now && m.date.toDateString() !== now.toDateString();
+      const isNow  = m.date.toDateString() === now.toDateString();
+      const dotClass = isPast ? 'past' : isNow ? 'now' : 'future';
+      const dateClass = isNow ? 'date now-date' : 'date';
+      const dateStr = m.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      list.innerHTML += `
+        <li>
+          <div class="milestone-dot ${dotClass}"></div>
+          <div class="milestone-content">
+            <div class="${dateClass}">${dateStr}</div>
+            <div class="title">${m.title}</div>
+            <div class="desc">${m.desc}</div>
+          </div>
+        </li>`;
+    });
+  })();
+
+  // ── Appointment list ──────────────────────────────────────
+  const appointments = [
+    { date: new Date('2026-04-28'), title: 'Booking appointment (week 8)', desc: 'With midwife; takes 1–2 hours — blood tests, urine, BMI, family history' },
+    { date: new Date('2026-05-26'), title: 'Dating / nuchal scan (week 12)', desc: '+ combined screening blood test' },
+    { date: new Date('2026-06-23'), title: '16-week midwife check', desc: 'Blood pressure, urine, results of screening tests, iron check' },
+    { date: new Date('2026-07-21'), title: 'Anomaly scan (week 18–20)', desc: 'Detailed structural scan at hospital' },
+    { date: new Date('2026-08-11'), title: '25-week midwife appointment', desc: 'Blood pressure, fundal height measurement' },
+    { date: new Date('2026-09-01'), title: '28-week appointment', desc: 'Full blood count, anti-D injection (if Rh-negative), gestational diabetes screening' },
+    { date: new Date('2026-09-22'), title: '31-week midwife check', desc: 'Blood pressure, urine, fundal height' },
+    { date: new Date('2026-10-13'), title: '34-week appointment', desc: 'Growth check; discuss birth plan; second anti-D if needed' },
+    { date: new Date('2026-11-03'), title: '36-week appointment', desc: 'Presentation check (head-down?); GBS test option; hospital bag ready' },
+    { date: new Date('2026-11-17'), title: '38-week midwife check', desc: 'Blood pressure, urine, wellbeing check' },
+    { date: new Date('2026-11-24'), title: '39-week appointment', desc: 'Final checks; discuss plans if labour doesn\'t start' },
+    { date: new Date('2026-12-01'), title: 'Due Date', desc: 'Estimated date of arrival!' },
+    { date: new Date('2026-12-08'), title: '41-week appointment', desc: 'Membrane sweep offered; induction discussion' },
+  ];
+
+  (function() {
+    const now = new Date();
+    const list = document.getElementById('appt-list');
+    appointments.forEach(a => {
+      const isPast = a.date < now && a.date.toDateString() !== now.toDateString();
+      const isNow  = a.date.toDateString() === now.toDateString();
+      const dotClass = isPast ? 'past' : isNow ? 'now' : 'future';
+      const dateClass = isNow ? 'date now-date' : 'date';
+      const dateStr = a.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      list.innerHTML += `
+        <li>
+          <div class="milestone-dot ${dotClass}"></div>
+          <div class="milestone-content">
+            <div class="${dateClass}">${dateStr}</div>
+            <div class="title">${a.title}</div>
+            <div class="desc">${a.desc}</div>
+          </div>
+        </li>`;
+    });
+  })();
+
+  // ── Tab navigation ────────────────────────────────────────
+  document.querySelectorAll('#tab-nav button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tab-nav button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ── Accordion ─────────────────────────────────────────────
+  document.querySelectorAll('.accordion-header').forEach(header => {
+    header.addEventListener('click', () => {
+      header.parentElement.classList.toggle('open');
+    });
+  });
+
+  // ── Shopping checklist (localStorage) ────────────────────
+  function updateShoppingProgress() {
+    const all = document.querySelectorAll('#shopping input[type="checkbox"]');
+    const checked = document.querySelectorAll('#shopping input[type="checkbox"]:checked');
+    document.getElementById('shopping-progress').innerHTML =
+      `<span>${checked.length}</span> of <span>${all.length}</span> items ticked off`;
+  }
+
+  document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+    const saved = localStorage.getItem('baby_' + cb.id);
+    if (saved === 'true') {
+      cb.checked = true;
+      cb.closest('.check-item').classList.add('checked');
+    }
+    cb.addEventListener('change', () => {
+      localStorage.setItem('baby_' + cb.id, cb.checked);
+      cb.closest('.check-item').classList.toggle('checked', cb.checked);
+      updateShoppingProgress();
+    });
+  });
+
+  updateShoppingProgress();
+</script>
+</body>
+</html>
